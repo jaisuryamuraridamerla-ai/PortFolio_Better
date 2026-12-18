@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jai Surya Murari — Playable Developer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            bg: '#070a0f',
+            surface: '#0d131d',
+            surface2: '#121a27',
+            borderc: '#1e2a3b',
+            neon: '#22d3ee',
+            mint: '#34d399',
+            violetc: '#a78bfa',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #070a0f;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 38%),
+        radial-gradient(circle at 82% 20%, rgba(52, 211, 153, 0.09), transparent 36%),
+        radial-gradient(circle at 50% 80%, rgba(167, 139, 250, 0.08), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    .glass-card {
+      background: rgba(13, 19, 29, 0.86);
+      border: 1px solid rgba(30, 42, 59, 0.95);
+      backdrop-filter: blur(12px);
+    }
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399 0%, #22d3ee 55%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 3px;
+      height: 0.9em;
+      background: #22d3ee;
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .section-reveal {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #070a0f; }
+    ::-webkit-scrollbar-thumb { background: #1e2a3b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #resume-printable, #resume-printable * { visibility: visible; }
+      #resume-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 24px !important;
+      }
+    }
+  </style>
+</head>
+<body class="grid-bg min-h-screen antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+  <!-- Optional Matrix Easter Egg Canvas -->
+  <canvas id="matrix-canvas" class="fixed inset-0 z-0 pointer-events-none hidden opacity-25"></canvas>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070a0f]/85 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 shrink-0 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+        <span class="font-mono text-sm font-bold text-white tracking-tight">suryamurari</span>
+        <span class="hidden xl:inline font-mono text-xs text-slate-500">// playable portfolio</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-0.5 font-mono text-[11px] text-slate-400" aria-label="Primary Navigation">
+        <a href="#about" data-nav="about" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">About</a>
+        <a href="#skills" data-nav="skills" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Skills</a>
+        <a href="#toolbox" data-nav="toolbox" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Toolbox</a>
+        <a href="#projects" data-nav="projects" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Projects</a>
+        <a href="#experience" data-nav="experience" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Experience</a>
+        <a href="#education" data-nav="education" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Education</a>
+        <a href="#achievements" data-nav="achievements" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Awards</a>
+        <a href="#resume" data-nav="resume" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">Resume</a>
+        <a href="#ai" data-nav="ai" class="nav-link px-2 py-1.5 rounded-md hover:text-cyan-300 hover:bg-slate-800/60 transition">AI</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="hud-btn" type="button" title="Jump to Mission Control" class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-300 hover:border-cyan-500/50 transition">
+          <span id="nav-pct" class="text-emerald-400 font-semibold">11%</span>
+          <span class="text-slate-600">|</span>
+          <span id="nav-lvl" class="text-cyan-300">LVL 1</span>
+        </button>
+        <a href="#contact" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition shadow-[0_0_16px_rgba(34,211,238,0.25)]">
+          hire me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg border border-slate-800 bg-slate-900/80 text-slate-300 hover:text-white">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-[#0a0f18] px-4 py-3">
+      <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">01. About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">02. Skills</a>
+        <a href="#toolbox" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">03. Toolbox</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">04. Projects</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">05. Experience</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">06. Education</a>
+        <a href="#achievements" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">07. Achievements</a>
+        <a href="#resume" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">08. Resume</a>
+        <a href="#ai" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-slate-300 hover:text-cyan-300">09. AI Co-Pilot</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-lg bg-slate-900/70 text-emerald-300 hover:text-emerald-200">10. Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <!-- HERO -->
+    <section class="pt-12 sm:pt-16 pb-10">
+      <div class="flex flex-wrap items-center gap-2.5 mb-6">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Open to SDE / Full-Stack &amp; AI Internships
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 font-mono text-xs text-slate-400">
+          <i data-lucide="terminal" class="w-3.5 h-3.5 text-cyan-400"></i>
+          press play
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+        Hi, I'm <span class="gradient-text">Jai Surya Murari.</span><br />
+        <span class="text-slate-200">I'm a </span><span id="typing-role" class="text-emerald-300">Full-Stack Developer</span><span class="cursor-blink"></span>
+      </h1>
+
+      <p class="mt-5 max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed">
+        Undergraduate in <span class="text-slate-200 font-medium">Engineering Physics at IIT Jodhpur</span> building full-stack web apps, exploring Python &amp; Generative AI, and crafting clean visual design.
+      </p>
+      <p class="mt-2 font-mono text-xs sm:text-sm text-slate-500">
+        // This portfolio is a game. Type commands below to earn XP &amp; unlock badges — or browse directly.
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <button id="run-portfolio-btn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-mono text-sm font-bold hover:brightness-110 transition shadow-[0_0_24px_rgba(34,211,238,0.28)]">
+          <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          run portfolio()
+        </button>
+        <a href="#ai" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900 border border-slate-700 hover:border-cyan-400/60 text-slate-200 font-mono text-sm transition">
+          <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+          ask the AI guide
+        </a>
+        <a href="#resume" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900/60 border border-slate-800 hover:border-slate-600 text-slate-300 font-mono text-sm transition">
+          <i data-lucide="file-text" class="w-4 h-4 text-emerald-400"></i>
+          resume
+        </a>
+      </div>
+
+      <!-- Quick Command Chips -->
+      <div class="mt-6 flex flex-wrap gap-2">
+        <button type="button" data-cmd="decode about" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">decode about</button>
+        <button type="button" data-cmd="show skills" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">show skills</button>
+        <button type="button" data-cmd="open toolbox" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">open toolbox</button>
+        <button type="button" data-cmd="visit projects" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">visit projects</button>
+        <button type="button" data-cmd="unlock achievements" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">unlock achievements</button>
+        <button type="button" data-cmd="enter ai" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">enter ai</button>
+        <button type="button" data-cmd="contact me" class="cmd-chip px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-400/50 font-mono text-xs text-slate-300 hover:text-cyan-300 transition">contact me</button>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TERMINAL + MISSION CONTROL -->
+    <section id="terminal-section" class="mb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Terminal -->
+        <div class="lg:col-span-7 glass-card rounded-2xl overflow-hidden flex flex-col min-h-[380px]">
+          <div class="px-4 py-3 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-xs text-slate-400">~/portfolio — challenge.sh</span>
+            </div>
+            <span id="term-lvl-badge" class="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300">LVL 1</span>
+          </div>
+
+          <div id="terminal-output" class="p-4 flex-1 font-mono text-xs sm:text-sm space-y-2 overflow-y-auto max-h-[290px]">
+            <div class="text-emerald-400">suryamurari terminal v1.0 — interactive portfolio shell</div>
+            <div class="text-slate-400">Type a command to inspect &amp; unlock a section. New here? Type <span class="text-cyan-300">help</span>.</div>
+            <div class="text-slate-500">Quickstart: <span class="text-slate-300">visit projects</span> · <span class="text-slate-300">open toolbox</span> · <span class="text-slate-300">unlock achievements</span></div>
+            <div class="text-slate-500">Psst — try secret commands like <span class="text-violet-300">matrix</span>, <span class="text-violet-300">whoami</span>, or <span class="text-violet-300">sudo hire</span>.</div>
+          </div>
+
+          <form id="terminal-form" class="border-t border-slate-800 bg-slate-950/80 px-4 py-3 flex items-center gap-2">
+            <span class="font-mono text-emerald-400 text-sm font-bold">&gt;</span>
+            <input
+              id="terminal-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Type a command... (try: help, visit projects, unfazed, saathi, lifepilot)"
+              class="w-full bg-transparent font-mono text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button type="submit" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 font-mono text-xs text-cyan-300 transition shrink-0">
+              run
+            </button>
+          </form>
+        </div>
+
+        <!-- Mission Control -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Mission Control</span>
+              <span id="mc-status-pill" class="px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 font-mono text-[11px] text-cyan-300">11% complete</span>
+            </div>
+
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div id="mc-level-title" class="text-2xl font-bold text-white">Level 1</div>
+                <div id="mc-rank-label" class="font-mono text-xs text-slate-400">Curious Explorer</div>
+              </div>
+              <div class="text-right font-mono">
+                <div id="mc-xp" class="text-sm font-bold text-emerald-400">25 XP</div>
+                <div id="mc-unlocked-count" class="text-xs text-slate-400">1/9 explored</div>
+              </div>
+            </div>
+
+            <div class="mt-3 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div id="mc-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 transition-all duration-500" style="width: 11%;"></div>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Quest Log</span>
+                <button id="unlock-all-btn" type="button" class="font-mono text-[11px] text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+                  unlock all
+                </button>
+              </div>
+              <div id="quest-log-grid" class="grid grid-cols-3 gap-1.5 font-mono text-[10px]"></div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-800/80">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Badges</span>
+              <span id="badges-count" class="font-mono text-[11px] text-slate-400">1 / 6</span>
+            </div>
+            <div id="badges-row" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 ABOUT -->
+    <section id="about" data-section="about" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">01</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">decode about</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-emerald-400">◆</span> About
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6">
+          <div class="font-mono text-xs text-emerald-400 mb-4">$ cat about/origin-story.md</div>
+          <p class="text-slate-200 leading-relaxed text-base">
+            I'm <span class="text-white font-semibold">Jai Surya Murari Damerla</span>, an undergraduate pursuing a B.S. in Engineering Physics at <span class="text-cyan-300">IIT Jodhpur</span> (Class of 2030), originally from Hyderabad, Telangana.
+          </p>
+          <p class="mt-4 text-slate-400 leading-relaxed text-sm sm:text-base">
+            I bridge full-stack web engineering with applied AI/ML and visual design — shipping end-to-end JavaScript apps like <span class="text-slate-200">GiftLink</span>, <span class="text-slate-200">Unfazed</span>, <span class="text-slate-200">Saathi</span>, and <span class="text-slate-200">LifePilot</span> backed by Node.js, Express, MongoDB, CI/CD pipelines, and cloud deployment.
+          </p>
+          <p class="mt-4 text-slate-400 leading-relaxed text-sm sm:text-base">
+            Outside classes and code, I'm actively involved across IIT Jodhpur's student ecosystem — from hackathons with <span class="text-slate-200">Devlup Labs</span> to design, filmmaking, entrepreneurship, and campus fests (<span class="text-slate-200">Prometeo, E-Cell, Designerds, Frame-X, Varchas, RAW</span>).
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2.5 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300">IIT Jodhpur · Hyderabad, India</span>
+            <span class="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Open to SDE / Full-Stack Internships</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-4">Operating Principles</div>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex gap-3">
+                <span class="font-mono text-cyan-400 font-bold">01</span>
+                <span><strong class="text-white">Learn by building</strong> — ship real full-stack apps with deployment, not just local tutorials.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cyan-400 font-bold">02</span>
+                <span><strong class="text-white">Engineering meets design</strong> — combine clean API architecture with sharp, intuitive UI craft.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono text-cyan-400 font-bold">03</span>
+                <span><strong class="text-white">Curious across domains</strong> — Engineering Physics foundation + modern Web, Cloud, and GenAI.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-xs text-cyan-300 mb-2">// tl;dr</div>
+            <p class="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Full-stack JS (React + Node/Express + MongoDB + Tailwind) + Cloud/CI-CD (Kubernetes, GitHub Actions) + Python/ML/GenAI + Creative Design (Photoshop, Video Editing).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 SKILL MATRIX -->
+    <section id="skills" data-section="skills" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">02</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">show skills</span>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+            <span class="text-cyan-400">◈</span> Skill Matrix
+          </h2>
+          <p class="mt-1 text-sm text-slate-400">Honest stack breakdown by depth — click any skill for context.</p>
+        </div>
+        <div id="skill-filters" class="flex flex-wrap gap-1.5 font-mono text-xs">
+          <button type="button" data-skill-cat="All" class="skill-tab px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200">All</button>
+          <button type="button" data-skill-cat="Frontend" class="skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Frontend</button>
+          <button type="button" data-skill-cat="Backend" class="skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Backend</button>
+          <button type="button" data-skill-cat="AI & Cloud" class="skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">AI &amp; Cloud</button>
+          <button type="button" data-skill-cat="Languages & Core" class="skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Languages &amp; Core</button>
+          <button type="button" data-skill-cat="Creative" class="skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Creative</button>
+        </div>
+      </div>
+
+      <div id="skill-inspector" class="mt-5 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 font-mono text-xs text-slate-300 flex items-center gap-2.5">
+        <i data-lucide="cpu" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="skill-inspector-text">Tip: Click any skill pill below to inspect how Jai Surya Murari has used it in projects or coursework.</span>
+      </div>
+
+      <div id="skills-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 03 TOOLBOX (Things I've Worked With) -->
+    <section id="toolbox" data-section="toolbox" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">03</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">open toolbox</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-emerald-400">⚙</span> Things I've Worked With
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">My everyday arsenal — frameworks, cloud platforms, dev tools, and creative software I reach for.</p>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="blocks" class="w-4 h-4 text-emerald-400"></i>
+            <h3 class="font-bold text-white">Frameworks &amp; Libraries</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">React.js</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">UI library</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Node.js</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">JS runtime</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Express.js</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Backend API</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Tailwind CSS</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Utility styling</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">natural NLP</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Sentiment API</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Matplotlib</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Data plotting</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="server" class="w-4 h-4 text-cyan-400"></i>
+            <h3 class="font-bold text-white">Cloud, Data &amp; CI/CD</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">MongoDB</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">NoSQL database</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Kubernetes</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Orchestration</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">IBM Cloud</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Code Engine</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">GitHub Actions</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">CI/CD pipelines</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">REST APIs</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Auth &amp; search</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Git &amp; GitHub</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Version control</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="wrench" class="w-4 h-4 text-violet-400"></i>
+            <h3 class="font-bold text-white">Engineering &amp; Creative Tools</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">VS Code</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Code editor</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">SOLIDWORKS</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">3D CAD design</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Photoshop</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Visual design</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Video Editing</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Frame-X media</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+            <h3 class="font-bold text-white">AI &amp; Modern Workflow</h3>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Generative AI</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">AI workflows</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Python ML</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Applied AI/ML</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div class="text-sm font-semibold text-white">Antigravity</div>
+              <div class="font-mono text-[10px] text-slate-500 mt-0.5">Agentic IDE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 BUILD LOG -->
+    <section id="projects" data-section="projects" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">04</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">visit projects</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-emerald-400">▲</span> Build Log
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">Search by tech or click any card to open the full architecture &amp; recruiter breakdown.</p>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="project-search"
+            type="text"
+            placeholder="grep projects... (e.g. 'giftlink', 'unfazed', 'saathi', 'lifepilot', 'react')"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 focus:border-cyan-400/60 font-mono text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none"
+          />
+        </div>
+        <div id="project-filters" class="flex flex-wrap gap-1.5 font-mono text-xs">
+          <button type="button" data-proj-cat="All" class="proj-tab px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200">All</button>
+          <button type="button" data-proj-cat="Full-Stack" class="proj-tab px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Full-Stack</button>
+          <button type="button" data-proj-cat="Cloud & AI" class="proj-tab px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Cloud &amp; AI</button>
+          <button type="button" data-proj-cat="Frontend" class="proj-tab px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white">Frontend</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- 05 EXPERIENCE & CAMPUS -->
+    <section id="experience" data-section="experience" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">05</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">trace experience</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-cyan-400">⚡</span> Experience &amp; Campus Roles
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">Internships, hackathons, and student leadership at IIT Jodhpur.</p>
+
+      <div class="mt-6 space-y-4">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Full Stack Developer Intern</h3>
+              <div class="font-mono text-xs text-emerald-400 mt-0.5">UNLOX® × Outpro India · Job Bridge Internship &amp; Project-Based Learning</div>
+            </div>
+            <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 self-start sm:self-auto">Completed Dec 2026</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <li>Built <strong class="text-white">Unfazed</strong>, a responsive full-stack web application developed under the UNLOX × Outpro India internship program.</li>
+            <li>Implemented clean mobile-first layouts and interactive workflows using HTML5, Tailwind CSS, and modern JavaScript.</li>
+            <li>Awarded the Unlox Edge Certification in Web Development (Credential ID: <span class="font-mono text-xs text-cyan-300">UNXWD-INT-2487</span>).</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">HTML5</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Tailwind CSS</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">JavaScript</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Full-Stack Web Dev</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Team Member — BootUp Hackathon</h3>
+              <div class="font-mono text-xs text-cyan-300 mt-0.5">Devlup Labs · IIT Jodhpur · On-site</div>
+            </div>
+            <span class="font-mono text-xs text-slate-400 px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 self-start sm:self-auto">Oct 2026 – Nov 2026</span>
+          </div>
+          <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc list-inside">
+            <li>Collaborated in a team sprint to build <strong class="text-white">Saathi</strong>, a web application created for the BootUp Hackathon at IIT Jodhpur.</li>
+            <li>Focused on rapid problem-solving, clean front-end prototyping (HTML/CSS), and hands-on product delivery under tight deadlines.</li>
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">HTML</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">CSS</span>
+            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Hackathon Prototyping</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Beyond Code — IIT Jodhpur Societies &amp; Fests</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Prometeo IIT Jodhpur</span>
+              <span class="font-mono text-[10px] text-emerald-400">Nov 2026 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Volunteer · Tech &amp; Entrepreneurship Fest</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">E-Cell, IIT Jodhpur</span>
+              <span class="font-mono text-[10px] text-emerald-400">Sep 2026 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Support Team Member · Entrepreneurship Cell</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Designerds, IIT Jodhpur</span>
+              <span class="font-mono text-[10px] text-emerald-400">Oct 2026 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Support Team Member · Adobe Photoshop</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Frame-X IIT Jodhpur</span>
+              <span class="font-mono text-[10px] text-emerald-400">Oct 2026 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Support Team Member · Video Editing</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">RAW IITJ</span>
+              <span class="font-mono text-[10px] text-emerald-400">Nov 2026 – Present</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Support Team Member · Campus Club</div>
+          </div>
+          <div class="glass-card rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Varchas IIT Jodhpur</span>
+              <span class="font-mono text-[10px] text-slate-400">Oct 2026</span>
+            </div>
+            <div class="font-mono text-xs text-slate-400 mt-1">Executive · Annual Sports Fest</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 EDUCATION & CREDENTIALS -->
+    <section id="education" data-section="education" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">06</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">load education</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-emerald-400">✦</span> Education &amp; Credentials
+      </h2>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-4">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Indian Institute of Technology Jodhpur</h3>
+                <div class="text-sm text-cyan-300 mt-0.5">Bachelor of Science (B.S.), Engineering Physics</div>
+              </div>
+              <span class="font-mono text-xs text-slate-400 shrink-0">Jun 2026 – Mar 2030</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Jodhpur, Rajasthan</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">C Programming</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">SOLIDWORKS</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">Matplotlib</span>
+              <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">HTML</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Sri Chaitanya College of Education</h3>
+                <div class="text-sm text-slate-400 mt-0.5">Intermediate / Senior Secondary</div>
+              </div>
+              <span class="font-mono text-xs text-slate-400 shrink-0">Apr 2024 – May 2026</span>
+            </div>
+            <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-xs text-emerald-300">
+              Grade: 92.7%
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-mono text-[11px] text-cyan-400">IBM · IBM Developer Skills Network (via Unlox)</div>
+                <h3 class="text-base font-bold text-white mt-0.5">Capstone Project: Full Stack JavaScript (JS0322EN)</h3>
+                <div class="font-mono text-[11px] text-slate-400 mt-1">Issued Dec 13, 2026 · ID: 8b898863630f434799c3f57df6c9212a</div>
+              </div>
+              <a href="https://courses.unlox.skillsnetwork.site/certificates/8b898863630f434799c3f57df6c9212a" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-400/40 font-mono text-xs text-cyan-200 hover:bg-cyan-500/25 transition">
+                Verify <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-emerald-400">UNLOX® × Outpro India</div>
+            <h3 class="text-base font-bold text-white mt-0.5">Certificate of Internship Completion — Web Development</h3>
+            <div class="font-mono text-[11px] text-slate-400 mt-1">Issued Dec 16, 2026 · ID: UNXWD-INT-2487 · Job Bridge Initiative</div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-violet-400">UNLOX® · DPIIT / Skill India / NSDC</div>
+            <h3 class="text-base font-bold text-white mt-0.5">Unlox Edge Certification — Web Development Course</h3>
+            <div class="font-mono text-[11px] text-slate-400 mt-1">Issued Dec 16, 2026 · ID: UNXWD-2026-2487</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 ACHIEVEMENTS -->
+    <section id="achievements" data-section="achievements" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">07</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">unlock achievements</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-cyan-400">★</span> Achievements
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">Milestones, verified credentials, and impact across academics, builds, and campus life.</p>
+
+      <!-- Highlight Counter Strip -->
+      <div class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold gradient-text font-mono">92.7%</div>
+          <div class="font-mono text-[10px] text-slate-400 mt-1.5 uppercase tracking-wider">Intermediate Grade</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold gradient-text font-mono">5+</div>
+          <div class="font-mono text-[10px] text-slate-400 mt-1.5 uppercase tracking-wider">Shipped Web Builds</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold gradient-text font-mono">3</div>
+          <div class="font-mono text-[10px] text-slate-400 mt-1.5 uppercase tracking-wider">Verified Certificates</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="text-3xl font-extrabold gradient-text font-mono">6</div>
+          <div class="font-mono text-[10px] text-slate-400 mt-1.5 uppercase tracking-wider">IITJ Campus Roles</div>
+        </div>
+      </div>
+
+      <!-- Achievement Cards -->
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs mb-2">
+            <i data-lucide="award" class="w-4 h-4"></i> IBM Capstone
+          </div>
+          <h3 class="font-bold text-white text-sm">Full Stack JavaScript Certified</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Built &amp; deployed GiftLink with MERN, NLP sentiment analysis, GitHub Actions CI/CD, and Kubernetes on IBM Cloud.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs mb-2">
+            <i data-lucide="briefcase" class="w-4 h-4"></i> Internship
+          </div>
+          <h3 class="font-bold text-white text-sm">UNLOX × Outpro India Intern</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Completed Full-Stack Web Development internship &amp; shipped Unfazed with Unlox Edge Certification.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-violet-400 font-mono text-xs mb-2">
+            <i data-lucide="rocket" class="w-4 h-4"></i> Hackathon
+          </div>
+          <h3 class="font-bold text-white text-sm">BootUp Hackathon — Saathi</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Collaborated in IIT Jodhpur's Devlup Labs BootUp Hackathon to design and build the Saathi web app.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs mb-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i> Academics
+          </div>
+          <h3 class="font-bold text-white text-sm">IIT Jodhpur Admit (Class of 2030)</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Pursuing B.S. in Engineering Physics at IIT Jodhpur after scoring 92.7% in Intermediate at Sri Chaitanya.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs mb-2">
+            <i data-lucide="palette" class="w-4 h-4"></i> Creative Craft
+          </div>
+          <h3 class="font-bold text-white text-sm">Design &amp; Media Contributor</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Contributing Adobe Photoshop design &amp; video editing across Designerds and Frame-X at IIT Jodhpur.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center gap-2 text-violet-400 font-mono text-xs mb-2">
+            <i data-lucide="users" class="w-4 h-4"></i> Leadership
+          </div>
+          <h3 class="font-bold text-white text-sm">Campus Fest &amp; E-Cell Teams</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Active contributor in Prometeo, Varchas, E-Cell, and RAW IITJ across tech, sports, and entrepreneurship events.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 LIVE RESUME ARTIFACT -->
+    <section id="resume" data-section="resume" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">08</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">open resume</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-cyan-400">▤</span> Resume Artifact
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">Auto-synced from portfolio data with recruiter-prioritized Full-Stack &amp; Cloud skills.</p>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-4 glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div>
+            <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider">// artifact</div>
+            <h3 class="text-xl font-bold text-white mt-1">Jai_Surya_Murari_Resume</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+              Clean ATS-friendly layout. Click Print / Save PDF to export directly from your browser.
+            </p>
+            <div class="mt-5 flex flex-col gap-2.5">
+              <button id="print-resume-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                print / save PDF
+              </button>
+              <a href="https://github.com/jaisuryamuraridamerla-ai" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400/50 text-slate-200 font-mono text-xs transition">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                github profile ↗
+              </a>
+              <a href="https://www.linkedin.com/in/jai-surya-murari-damerla" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400/50 text-slate-200 font-mono text-xs transition">
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                linkedin profile ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 font-mono text-xs space-y-1.5 text-slate-400">
+            <div class="text-slate-500">// quick facts</div>
+            <div>• B.S. Engineering Physics @ IIT Jodhpur</div>
+            <div>• Projects: GiftLink, Unfazed, Saathi, LifePilot</div>
+            <div>• UNLOX × Outpro India Web Dev Intern</div>
+            <div>• Open to SDE / Full-Stack internships</div>
+          </div>
+        </div>
+
+        <div id="resume-printable" class="lg:col-span-8 rounded-2xl bg-white text-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200 text-[12px] leading-relaxed">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3.5 border-b-2 border-slate-800">
+            <div>
+              <h3 class="text-2xl font-extrabold text-slate-950 tracking-tight">Damerla Jai Surya Murari</h3>
+              <div class="text-xs font-bold text-slate-800 mt-0.5">Full Stack Developer, AI Enthusiast</div>
+              <div class="text-xs text-slate-700">B.S. Engineering Physics · IIT Jodhpur</div>
+            </div>
+            <div class="text-[11px] text-slate-700 sm:text-right space-y-0.5 font-mono">
+              <div>Phone: +91-9948821212</div>
+              <div>Email: <a href="mailto:jaisuryamuraridamerla@gmail.com" class="text-cyan-800 hover:underline">jaisuryamuraridamerla@gmail.com</a></div>
+              <div>IITJ: <a href="mailto:b26ph1005@iitj.ac.in" class="text-cyan-800 hover:underline">b26ph1005@iitj.ac.in</a></div>
+              <div>GitHub: <a href="https://github.com/jaisuryamuraridamerla-ai" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">github.com/jaisuryamuraridamerla-ai</a></div>
+              <div>LinkedIn: <a href="https://www.linkedin.com/in/jai-surya-murari-damerla" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">in/jai-surya-murari-damerla</a></div>
+            </div>
+          </div>
+
+          <!-- Professional Summary -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Professional Summary</div>
+            <p class="mt-1.5 text-xs text-slate-800">
+              First-year <strong>IIT Jodhpur</strong> undergraduate with experience engineering and deploying <strong>4+ full-stack web apps</strong>, SaaS platforms, and <strong>AI tools</strong> using the <strong>MERN stack</strong>, SQLite, and Generative AI APIs. Seeking software development roles to build scalable, user-centric products.
+            </p>
+          </div>
+
+          <!-- Education -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Education</div>
+            <div class="mt-1.5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-[11px]">
+                <thead>
+                  <tr class="border-b border-slate-300 text-slate-900 font-bold bg-slate-100/80">
+                    <th class="py-1.5 px-2">Degree/Certificate</th>
+                    <th class="py-1.5 px-2">Institute/Board</th>
+                    <th class="py-1.5 px-2">Percentage/CGPA</th>
+                    <th class="py-1.5 px-2 text-right">Year</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-800">
+                  <tr>
+                    <td class="py-1.5 px-2 font-medium">B.S. Engineering Physics</td>
+                    <td class="py-1.5 px-2">Indian Institute of Technology, Jodhpur</td>
+                    <td class="py-1.5 px-2">Pursuing</td>
+                    <td class="py-1.5 px-2 text-right font-mono">2030 (Expected)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-medium">Class XII (Intermediate)</td>
+                    <td class="py-1.5 px-2">Sri Chaitanya Junior College</td>
+                    <td class="py-1.5 px-2 font-semibold">92.7%</td>
+                    <td class="py-1.5 px-2 text-right font-mono">2026</td>
+                  </tr>
+                  <tr>
+                    <td class="py-1.5 px-2 font-medium">Class X</td>
+                    <td class="py-1.5 px-2">SPR High School</td>
+                    <td class="py-1.5 px-2 font-semibold">10 GPA</td>
+                    <td class="py-1.5 px-2 text-right font-mono">2024</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Experience</div>
+            <div class="mt-1.5">
+              <div class="flex flex-wrap justify-between items-baseline gap-1">
+                <span class="font-bold text-slate-950">Full Stack Developer Intern</span>
+                <span class="italic text-[11px] text-slate-600">Remote</span>
+              </div>
+              <div class="flex flex-wrap justify-between items-baseline gap-1 text-[11px] italic text-slate-700">
+                <span>UNLOX and Outpro India</span>
+                <span>Aug 2026 – Dec 2026</span>
+              </div>
+              <ul class="mt-1 list-disc list-inside text-slate-800 space-y-0.5 text-[11.5px]">
+                <li><strong>Executed</strong> a 4-month project-based full-stack internship (ID: UNXWD-INT-2487), <strong>engineering</strong> responsive React.js/Tailwind UIs and RESTful Node.js APIs.</li>
+                <li><strong>Managed</strong> Git/GitHub version control, cloud deployments across 3+ environments, and production debugging.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Projects</div>
+            <div class="mt-2 space-y-3 text-[11.5px]">
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1">
+                  <span class="font-bold text-slate-950">Unfazed – Practice Management SaaS for Therapists</span>
+                  <span class="italic text-[11px] text-slate-600">Dec 2026</span>
+                </div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1 text-[11px] italic text-slate-600">
+                  <span>MERN Stack, Razorpay, TipTap</span>
+                  <span class="not-italic font-medium space-x-1.5">
+                    <a href="https://unfazed-pi-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">Live Demo</a>
+                    <span>/</span>
+                    <a href="https://github.com/jaisuryamuraridamerla-ai/unfazed" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">GitHub</a>
+                  </span>
+                </div>
+                <ul class="mt-1 list-disc list-inside text-slate-800 space-y-0.5">
+                  <li><strong>Engineered</strong> a 7-module therapist SaaS platform with authentication, availability scheduling, client CRM, and real-time chat.</li>
+                  <li><strong>Implemented</strong> Razorpay billing workflows and <strong>designed</strong> a TipTap rich-text editor for structured clinical documentation.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1">
+                  <span class="font-bold text-slate-950">LifePilot – AI Personal Planning Workspace</span>
+                  <span class="italic text-[11px] text-slate-600">Dec 2026</span>
+                </div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1 text-[11px] italic text-slate-600">
+                  <span>React 19, Express 5, SQLite, Groq API, Hindsight</span>
+                  <span class="not-italic font-medium space-x-1.5">
+                    <a href="https://lifepilot-teal.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">Live Demo</a>
+                    <span>/</span>
+                    <a href="https://github.com/jaisuryamuraridamerla-ai/LifePilot" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">GitHub</a>
+                  </span>
+                </div>
+                <ul class="mt-1 list-disc list-inside text-slate-800 space-y-0.5">
+                  <li><strong>Directed</strong> a 5-member team across 5 core modules to <strong>plan</strong> and deploy an AI workspace with persistent memory and SQLite WAL fallback.</li>
+                  <li><strong>Developed</strong> contextual task pipelines using <strong>Groq API</strong> and <strong>Hindsight</strong>, and published a technical walkthrough on dev.to.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1">
+                  <span class="font-bold text-slate-950">GiftLink – Community Gift Platform (IBM Capstone)</span>
+                  <span class="italic text-[11px] text-slate-600">Dec 2026</span>
+                </div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1 text-[11px] italic text-slate-600">
+                  <span>React.js, Node.js, MongoDB, Kubernetes, IBM Cloud</span>
+                  <span class="not-italic font-medium">
+                    <a href="https://github.com/jaisuryamuraridamerla-ai/fullstack-capstone-project" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">GitHub</a>
+                  </span>
+                </div>
+                <ul class="mt-1 list-disc list-inside text-slate-800 space-y-0.5">
+                  <li><strong>Built</strong> a full-stack gift-sharing platform across 3 core services (gifts, search, NLP sentiment) with JWT authentication.</li>
+                  <li><strong>Automated</strong> CI/CD container deployment via <strong>GitHub Actions</strong> onto <strong>Kubernetes</strong> and <strong>IBM Cloud</strong>.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1">
+                  <span class="font-bold text-slate-950">Saathi – Accessible Form Assistant</span>
+                  <span class="italic text-[11px] text-slate-600">2026</span>
+                </div>
+                <div class="flex flex-wrap justify-between items-baseline gap-1 text-[11px] italic text-slate-600">
+                  <span>HTML5, CSS3, JavaScript, Web Speech API</span>
+                  <span class="not-italic font-medium space-x-1.5">
+                    <a href="https://jaisuryamuraridamerla-ai.github.io/saathi/" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">Live Demo</a>
+                    <span>/</span>
+                    <a href="https://github.com/jaisuryamuraridamerla-ai/saathi" target="_blank" rel="noopener noreferrer" class="text-cyan-800 hover:underline">GitHub</a>
+                  </span>
+                </div>
+                <ul class="mt-1 list-disc list-inside text-slate-800 space-y-0.5">
+                  <li><strong>Designed</strong> a web app simplifying complex jargon into plain language with 1-question-at-a-time form guidance.</li>
+                  <li><strong>Engineered</strong> 2-language text-to-speech (<strong>English</strong>, <strong>Hindi</strong>) to improve accessibility for non-technical users.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Skills</div>
+            <div class="mt-1.5 space-y-0.5 text-[11.5px] text-slate-800">
+              <div><strong>Languages:</strong> C, Python, JavaScript, HTML5, CSS3</div>
+              <div><strong>Frameworks and Libraries:</strong> React.js, Node.js, Express.js, Tailwind CSS, TipTap, Matplotlib</div>
+              <div><strong>Cloud and Databases:</strong> MongoDB, SQLite, IBM Cloud, Render, Vercel, GitHub Actions, Docker</div>
+              <div><strong>AI, Payments, and Design:</strong> Gemini API, Groq API, Razorpay, Git, VS Code, SOLIDWORKS, Premiere Pro, Photoshop</div>
+            </div>
+          </div>
+
+          <!-- Certifications & Leadership -->
+          <div class="mt-4">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-0.5">Certifications and Leadership</div>
+            <ul class="mt-1.5 list-disc list-inside text-[11.5px] text-slate-800 space-y-0.5">
+              <li><strong>Certifications:</strong> IBM Full Stack JavaScript Capstone and Unlox Edge Web Development (Dec 2026).</li>
+              <li><strong>Campus Leadership:</strong> Executive at <strong>Varchas</strong>, Volunteer at <strong>Prometeo</strong>, and Support Team Member across 4 IITJ clubs (<strong>E-Cell</strong>, <strong>Designerds</strong>, <strong>Frame-X</strong>, <strong>RAW IITJ</strong>).</li>
+              <li><strong>Hackathons:</strong> Competed in 2+ hackathons including <strong>BootUp Hackathon</strong> (Devlup Labs, IITJ) and <strong>Hack With Hyderabad 4.0</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 AI PLAYGROUND -->
+    <section id="ai" data-section="ai" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="font-mono text-xs text-slate-500">09</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">enter ai</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-violet-400">✦</span> AI Playground
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">In-browser Portfolio Co-Pilot — runs 100% client-side, zero API keys required.</p>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 glass-card rounded-2xl overflow-hidden flex flex-col min-h-[360px]">
+          <div class="px-5 py-3.5 border-b border-slate-800 bg-slate-950/70 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold text-white">Portfolio Co-Pilot</div>
+              <div class="font-mono text-[11px] text-emerald-400">online · intent-aware · client-side</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-violet-500/15 border border-violet-400/30 font-mono text-[11px] text-violet-300">suryamurari-guide</span>
+          </div>
+
+          <div id="ai-chat-log" class="p-5 flex-1 space-y-3 overflow-y-auto max-h-[260px] text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200">
+              <div class="font-mono text-[10px] text-cyan-400 mb-1">GUIDE</div>
+              Hi — I'm the AI guide for <strong class="text-white">Jai Surya Murari's</strong> portfolio. Ask about <strong class="text-white">GiftLink</strong>, <strong class="text-white">Unfazed</strong>, <strong class="text-white">Saathi</strong>, or his skills &amp; achievements!
+            </div>
+          </div>
+
+          <div class="px-5 pb-3 flex flex-wrap gap-1.5">
+            <button type="button" data-ai-q="Best project for full-stack roles?" class="ai-prompt-chip px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-violet-400/50 font-mono text-[11px] text-slate-300 transition">Best project for full-stack roles?</button>
+            <button type="button" data-ai-q="Tell me about Unfazed & Saathi" class="ai-prompt-chip px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-violet-400/50 font-mono text-[11px] text-slate-300 transition">Tell me about Unfazed &amp; Saathi</button>
+            <button type="button" data-ai-q="What are his top skills?" class="ai-prompt-chip px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-violet-400/50 font-mono text-[11px] text-slate-300 transition">What are his top skills?</button>
+            <button type="button" data-ai-q="Show certifications & IITJ roles" class="ai-prompt-chip px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-violet-400/50 font-mono text-[11px] text-slate-300 transition">Certifications &amp; IITJ roles</button>
+          </div>
+
+          <form id="ai-chat-form" class="border-t border-slate-800 bg-slate-950/80 px-4 py-3 flex items-center gap-2">
+            <input id="ai-chat-input" type="text" placeholder="Ask the guide anything about Jai Surya Murari..." class="w-full bg-transparent text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none" />
+            <button type="submit" class="px-4 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition shrink-0">send</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs text-emerald-400 mb-2">GUIDE'S VERDICT</div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              <strong class="text-white">Best-fit flagship: GiftLink.</strong> Proves full-stack Node/Express/MongoDB + React engineering, NLP sentiment integration, GitHub Actions CI/CD, and Kubernetes / IBM Cloud deployment — backed by <strong class="text-white">Unfazed</strong> and <strong class="text-white">Saathi</strong>.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-xs text-cyan-400 mb-2">UNIQUE EDGE</div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Rare mix of <strong class="text-white">IIT Jodhpur Engineering Physics</strong> analytical rigor + <strong class="text-white">Full-Stack JS &amp; GenAI</strong> + <strong class="text-white">Creative Design</strong> (Photoshop &amp; Video Editing across Designerds &amp; Frame-X).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT (BOSS LEVEL) -->
+    <section id="contact" data-section="contact" class="py-12 border-t border-slate-800/70 section-reveal">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/30 font-mono text-[10px] text-rose-300 uppercase">Boss Level</span>
+        <span class="px-2.5 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-xs text-cyan-300">contact me</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-2.5">
+        <span class="text-emerald-400">✦</span> Make Contact
+      </h2>
+      <p class="mt-1 text-sm text-slate-400">You've reached the final challenge. Defeat it by saying hello.</p>
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <form id="contact-form" class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-name" class="block font-mono text-[11px] text-slate-400 mb-1.5">// your name</label>
+              <input id="c-name" type="text" required placeholder="Ada Lovelace" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-cyan-400/60 text-sm text-white placeholder-slate-600 focus:outline-none" />
+            </div>
+            <div>
+              <label for="c-email" class="block font-mono text-[11px] text-slate-400 mb-1.5">// reply-to</label>
+              <input id="c-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-cyan-400/60 text-sm text-white placeholder-slate-600 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="c-msg" class="block font-mono text-[11px] text-slate-400 mb-1.5">// message payload</label>
+            <textarea id="c-msg" rows="4" required placeholder="Tell me about the role, project, or just say hi..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 focus:border-cyan-400/60 text-sm text-white placeholder-slate-600 focus:outline-none resize-none"></textarea>
+          </div>
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <span class="font-mono text-[11px] text-slate-500">// unlocks Final Boss badge</span>
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition">
+              send message <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="font-mono text-[11px] text-slate-400">// availability</div>
+            <div class="mt-1.5 flex items-center gap-2 text-lg font-bold text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              Open to SDE / Full-Stack &amp; AI Internships
+            </div>
+            <p class="mt-1 text-xs text-slate-400">Based at IIT Jodhpur &amp; Hyderabad, Telangana, India.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <a href="https://github.com/jaisuryamuraridamerla-ai" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 flex items-center justify-between group">
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">GitHub</div>
+                <div class="font-mono text-[11px] text-slate-400">@jaisuryamuraridamerla-ai</div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-cyan-300"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/in/jai-surya-murari-damerla" target="_blank" rel="noopener noreferrer" class="glass-card rounded-xl p-4 flex items-center justify-between group">
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">LinkedIn</div>
+                <div class="font-mono text-[11px] text-slate-400">in/jai-surya-murari-damerla</div>
+              </div>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-cyan-300"></i>
+            </a>
+
+            <a href="mailto:jaisuryamuraridamerla@gmail.com" class="glass-card rounded-xl p-4 flex items-center justify-between group">
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-cyan-300 transition">Email</div>
+                <div class="font-mono text-[11px] text-slate-400 truncate max-w-[180px]">jaisuryamuraridamerla@gmail.com</div>
+              </div>
+              <i data-lucide="mail" class="w-4 h-4 text-slate-500 group-hover:text-cyan-300 shrink-0"></i>
+            </a>
+
+            <button id="copy-handle-btn" type="button" class="glass-card rounded-xl p-4 flex items-center justify-between text-left group">
+              <div>
+                <div class="text-sm font-bold text-white group-hover:text-emerald-300 transition">Copy GitHub URL</div>
+                <div class="font-mono text-[11px] text-slate-400">Click to copy link</div>
+              </div>
+              <i data-lucide="copy" class="w-4 h-4 text-slate-500 group-hover:text-emerald-300"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER STATS -->
+    <footer class="mt-10 pt-8 border-t border-slate-800/80">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div id="ft-sections" class="text-xl font-extrabold text-white font-mono">1/9</div>
+          <div class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Sections Explored</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div id="ft-badges" class="text-xl font-extrabold text-emerald-400 font-mono">1/6</div>
+          <div class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Badges Earned</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div id="ft-level" class="text-xl font-extrabold text-cyan-300 font-mono">1</div>
+          <div class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Level Reached</div>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <div id="ft-pct" class="text-xl font-extrabold text-violet-300 font-mono">11%</div>
+          <div class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Completion</div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-xs text-slate-500">
+        <div>© 2026 Jai Surya Murari Damerla · built as a playable portfolio</div>
+        <div>hint: try <span class="text-slate-300">matrix</span> or <span class="text-slate-300">sudo hire</span> in the terminal</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- PROJECT INSPECTION MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="project-modal-card" class="glass-card w-full max-w-2xl max-h-[86vh] overflow-y-auto rounded-2xl p-6 sm:p-7 relative shadow-2xl border-cyan-500/30">
+      <button id="modal-close-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs"></div>
+
+  <script>
+    const ROLES = [
+      'Full-Stack Developer',
+      'Student @ IIT Jodhpur',
+      'Python & GenAI Builder',
+      'Creative Designer'
+    ];
+
+    const SKILLS_DATA = [
+      {
+        category: 'Frontend',
+        icon: 'layout',
+        items: [
+          { name: 'React.js', tier: 'Core', note: 'Built GiftLink frontend with user authentication, dynamic search filters, and component architecture.' },
+          { name: 'HTML5 & CSS3', tier: 'Core', note: 'Semantic markup and responsive layouts across Unfazed, Saathi, and IITJ coursework.' },
+          { name: 'Tailwind CSS', tier: 'Core', note: 'Rapid utility-first UI styling used extensively in Unfazed and portfolio builds.' },
+          { name: 'Responsive UI Design', tier: 'Core', note: 'Mobile-first layouts and clean interactive workflows across GiftLink, Unfazed, and Saathi.' }
+        ]
+      },
+      {
+        category: 'Backend',
+        icon: 'server',
+        items: [
+          { name: 'Node.js', tier: 'Core', note: 'Server-side JavaScript runtime powering RESTful APIs and NLP services for GiftLink.' },
+          { name: 'Express.js', tier: 'Core', note: 'Structured routing, middleware, and API endpoints for the IBM Full Stack JavaScript Capstone.' },
+          { name: 'MongoDB', tier: 'Core', note: 'Designed database schemas and queries for community gift-sharing listings and user data.' },
+          { name: 'REST APIs & Auth', tier: 'Proficient', note: 'Structured backend endpoints with authentication, filtering, and third-party/NLP service integration.' }
+        ]
+      },
+      {
+        category: 'AI & Cloud',
+        icon: 'cloud',
+        items: [
+          { name: 'Kubernetes', tier: 'Proficient', note: 'Deployed containerized GiftLink services during the IBM Full Stack Capstone.' },
+          { name: 'IBM Cloud Code Engine', tier: 'Proficient', note: 'Hosted serverless cloud workloads for production capstone deployment.' },
+          { name: 'GitHub Actions CI/CD', tier: 'Proficient', note: 'Automated build, lint, and deployment workflows in GiftLink.' },
+          { name: 'Sentiment Analysis (natural)', tier: 'Proficient', note: 'Integrated NLP sentiment analysis into the GiftLink Node.js backend.' },
+          { name: 'Machine Learning & GenAI', tier: 'Exploring', note: 'Actively building Python ML foundations and Generative AI applications.' }
+        ]
+      },
+      {
+        category: 'Languages & Core',
+        icon: 'code-2',
+        items: [
+          { name: 'JavaScript (ES6+)', tier: 'Core', note: 'Primary full-stack language across frontend React and backend Node/Express.' },
+          { name: 'Python', tier: 'Proficient', note: 'Used for ML/AI exploration, scripting, and scientific plotting with Matplotlib.' },
+          { name: 'C Programming', tier: 'Proficient', note: 'Core engineering programming foundation at IIT Jodhpur.' },
+          { name: 'Matplotlib', tier: 'Proficient', note: 'Data visualization and scientific graphing in IIT Jodhpur Engineering Physics.' },
+          { name: 'SOLIDWORKS', tier: 'Proficient', note: '3D CAD engineering modeling from IIT Jodhpur undergraduate coursework.' },
+          { name: 'Git & GitHub', tier: 'Core', note: 'Version control, pull requests, and CI/CD pipelines across projects.' }
+        ]
+      },
+      {
+        category: 'Creative',
+        icon: 'palette',
+        items: [
+          { name: 'Adobe Photoshop', tier: 'Proficient', note: 'Visual design & graphics as Support Team Member at Designerds, IIT Jodhpur.' },
+          { name: 'Video Editing', tier: 'Proficient', note: 'Storytelling & post-production as Support Team Member at Frame-X, IIT Jodhpur.' },
+          { name: 'UI / Creative Design', tier: 'Proficient', note: 'Combining visual design craft with frontend engineering for polished interfaces.' }
+        ]
+      }
+    ];
+
+    const PROJECTS_DATA = [
+      {
+        id: 'giftlink',
+        title: 'GiftLink',
+        subtitle: 'Community gift-sharing web app with auth, search filters & NLP sentiment analysis',
+        year: 'Dec 2026',
+        categories: ['Full-Stack', 'Cloud & AI'],
+        featured: true,
+        stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'natural NLP', 'GitHub Actions', 'Kubernetes', 'IBM Cloud'],
+        aiSummary: 'Flagship full-stack + cloud web app (IBM JS0322EN Capstone). Proves end-to-end MERN engineering, sentiment analysis integration, CI/CD automation, and Kubernetes deployment. Strongest signal for SDE & Full-Stack roles.',
+        metrics: [
+          { value: 'MERN', label: 'Full-Stack Core' },
+          { value: 'CI/CD', label: 'GitHub Actions' },
+          { value: 'K8s', label: 'IBM Cloud Deploy' }
+        ],
+        highlights: [
+          'Built RESTful APIs with Node.js, Express.js, and MongoDB for gift listings, user accounts, and search.',
+          'Developed a responsive React.js UI with authentication and multi-criteria search filters.',
+          'Integrated sentiment analysis using the natural NLP package on community inputs.',
+          'Automated CI/CD with GitHub Actions and deployed to Kubernetes & IBM Cloud Code Engine.'
+        ],
+        github: 'https://github.com/jaisuryamuraridamerla-ai/fullstack-capstone-project',
+        credential: 'https://courses.unlox.skillsnetwork.site/certificates/8b898863630f434799c3f57df6c9212a'
+      },
+      {
+        id: 'unfazed',
+        title: 'Unfazed',
+        subtitle: 'Practice Management SaaS for therapists with scheduling, client CRM, Razorpay billing & TipTap clinical editor',
+        year: 'Dec 2026',
+        categories: ['Full-Stack', 'Frontend'],
+        featured: true,
+        stack: ['MERN Stack', 'Razorpay', 'TipTap', 'Real-Time Chat', 'Tailwind CSS'],
+        aiSummary: '7-module practice management SaaS platform for therapists built with MERN, Razorpay billing workflows, and a TipTap rich-text clinical documentation editor. Live on Vercel.',
+        metrics: [
+          { value: '7 Modules', label: 'Therapist SaaS' },
+          { value: 'Razorpay', label: 'Billing Flow' },
+          { value: 'Live', label: 'Vercel Deploy' }
+        ],
+        highlights: [
+          'Engineered a 7-module therapist SaaS platform with authentication, availability scheduling, client CRM, and real-time chat.',
+          'Implemented Razorpay billing workflows and designed a TipTap rich-text editor for structured clinical documentation.'
+        ],
+        live: 'https://unfazed-pi-ten.vercel.app',
+        github: 'https://github.com/jaisuryamuraridamerla-ai/unfazed'
+      },
+      {
+        id: 'saathi',
+        title: 'Saathi',
+        subtitle: 'Accessible form assistant simplifying complex jargon with 1-question-at-a-time guidance & English/Hindi TTS',
+        year: '2026',
+        categories: ['Frontend'],
+        featured: true,
+        stack: ['HTML5', 'CSS3', 'JavaScript', 'Web Speech API'],
+        aiSummary: 'Accessible web form assistant engineered with 2-language text-to-speech (English & Hindi) and plain-language 1-question-at-a-time guidance for non-technical users.',
+        metrics: [
+          { value: '2 Langs', label: 'EN & Hindi TTS' },
+          { value: 'Speech API', label: 'Accessible UX' },
+          { value: 'Live', label: 'GitHub Pages' }
+        ],
+        highlights: [
+          'Designed a web app simplifying complex jargon into plain language with 1-question-at-a-time form guidance.',
+          'Engineered 2-language text-to-speech (English, Hindi) using the Web Speech API to improve accessibility for non-technical users.'
+        ],
+        live: 'https://jaisuryamuraridamerla-ai.github.io/saathi/',
+        github: 'https://github.com/jaisuryamuraridamerla-ai/saathi'
+      },
+      {
+        id: 'lifepilot',
+        title: 'LifePilot',
+        subtitle: 'AI personal planning workspace with persistent memory, Groq API task pipelines & SQLite WAL fallback',
+        year: 'Dec 2026',
+        categories: ['Full-Stack', 'Cloud & AI'],
+        featured: true,
+        stack: ['React 19', 'Express 5', 'SQLite', 'Groq API', 'Hindsight'],
+        aiSummary: 'Directed a 5-member team across 5 core modules to build and deploy an AI personal planning workspace with persistent memory, SQLite WAL fallback, Groq API & Hindsight task pipelines, and a dev.to technical walkthrough.',
+        metrics: [
+          { value: '5 Modules', label: '5-Member Team' },
+          { value: 'Groq AI', label: 'Memory + WAL' },
+          { value: 'Live', label: 'Vercel Deploy' }
+        ],
+        highlights: [
+          'Directed a 5-member team across 5 core modules to plan and deploy an AI workspace with persistent memory and SQLite WAL fallback.',
+          'Developed contextual task pipelines using Groq API and Hindsight, and published a technical walkthrough on dev.to.'
+        ],
+        live: 'https://lifepilot-teal.vercel.app/',
+        github: 'https://github.com/jaisuryamuraridamerla-ai/LifePilot'
+      },
+      {
+        id: 'suryamurari',
+        title: 'suryamurari',
+        subtitle: 'Playable terminal-driven developer portfolio with XP progression & client-side AI guide',
+        year: 'Dec 2026',
+        categories: ['Frontend', 'Cloud & AI'],
+        featured: true,
+        stack: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'Client-Side AI'],
+        aiSummary: 'Interactive product-minded portfolio web app featuring a working shell parser, gamified XP/badges, filterable build log, ATS-ready live résumé, and an intent-aware client-side AI co-pilot with zero backend keys.',
+        metrics: [
+          { value: '9', label: 'Quests & Sections' },
+          { value: '0', label: 'API Keys Needed' },
+          { value: 'Print', label: 'Live PDF Resume' }
+        ],
+        highlights: [
+          'Custom interactive terminal with command parsing, history, and secret easter eggs (matrix, sudo hire).',
+          'Client-side AI Co-Pilot with intent matching and recruiter-focused project recommendations.',
+          'ATS-clean live resume sheet with one-click browser Print / Save PDF support.'
+        ],
+        github: 'https://github.com/jaisuryamuraridamerla-ai'
+      }
+    ];
+
+    const QUESTS = [
+      { id: 'about', label: 'About' },
+      { id: 'skills', label: 'Skills' },
+      { id: 'toolbox', label: 'Toolbox' },
+      { id: 'projects', label: 'Projects' },
+      { id: 'experience', label: 'Experience' },
+      { id: 'education', label: 'Education' },
+      { id: 'achievements', label: 'Awards' },
+      { id: 'resume', label: 'Resume' },
+      { id: 'ai', label: 'AI & Contact' }
+    ];
+
+    const BADGES = [
+      { id: 'first-boot', label: 'First Boot', icon: 'power' },
+      { id: 'inspector', label: 'Code Inspector', icon: 'search' },
+      { id: 'ai-whisperer', label: 'AI Whisperer', icon: 'sparkles' },
+      { id: 'secret-hunter', label: 'Secret Hunter', icon: 'key' },
+      { id: 'boss-slayer', label: 'Boss Slayer', icon: 'trophy' },
+      { id: 'completionist', label: '100% Master', icon: 'award' }
+    ];
+
+    const state = {
+      unlocked: new Set(['about']),
+      badges: new Set(['first-boot']),
+      activeSkillCat: 'All',
+      activeProjCat: 'All',
+      projQuery: '',
+      cmdHistory: [],
+      historyIdx: -1,
+      matrixOn: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('jaisurya_exe_state_v3') || 'null');
+      if (saved && Array.isArray(saved.unlocked)) saved.unlocked.forEach(s => state.unlocked.add(s));
+      if (saved && Array.isArray(saved.badges)) saved.badges.forEach(b => state.badges.add(b));
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('jaisurya_exe_state_v3', JSON.stringify({
+          unlocked: Array.from(state.unlocked),
+          badges: Array.from(state.badges)
+        }));
+      } catch (_) {}
+    }
+
+    function showToast(msg, tone = 'cyan') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const border = tone === 'emerald' ? 'border-emerald-400/50 text-emerald-200' : tone === 'violet' ? 'border-violet-400/50 text-violet-200' : 'border-cyan-400/50 text-cyan-200';
+      el.className = `toast-enter px-4 py-2.5 rounded-xl bg-slate-950/95 border ${border} font-mono text-xs shadow-xl backdrop-blur-md`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function unlockSection(id, silent = false) {
+      const validIds = QUESTS.map(q => q.id);
+      if (!validIds.includes(id)) return;
+      const isNew = !state.unlocked.has(id);
+      state.unlocked.add(id);
+      if (state.unlocked.size === QUESTS.length && !state.badges.has('completionist')) {
+        state.badges.add('completionist');
+        if (!silent) showToast('Badge unlocked: 100% Master!', 'violet');
+      } else if (isNew && !silent) {
+        showToast(`+25 XP · Explored ${id}`, 'emerald');
+      }
+      saveState();
+      renderHUD();
+    }
+
+    function unlockBadge(badgeId, title) {
+      if (!state.badges.has(badgeId)) {
+        state.badges.add(badgeId);
+        saveState();
+        renderHUD();
+        showToast(`Badge unlocked: ${title}!`, 'violet');
+      }
+    }
+
+    function renderHUD() {
+      const count = state.unlocked.size;
+      const total = QUESTS.length;
+      const pct = Math.round((count / total) * 100);
+      const xp = count * 25 + state.badges.size * 15;
+      const lvl = Math.min(8, Math.max(1, Math.floor(xp / 40) + 1));
+      const ranks = ['Curious Explorer', 'Script Runner', 'Stack Scout', 'Build Inspector', 'System Architect', 'Cloud Deployer', 'Senior Reviewer', 'Portfolio Master'];
+
+      document.getElementById('nav-pct').textContent = `${pct}%`;
+      document.getElementById('nav-lvl').textContent = `LVL ${lvl}`;
+      document.getElementById('term-lvl-badge').textContent = `LVL ${lvl}`;
+      document.getElementById('mc-status-pill').textContent = `${pct}% complete`;
+      document.getElementById('mc-level-title').textContent = `Level ${lvl}`;
+      document.getElementById('mc-rank-label').textContent = ranks[lvl - 1] || 'Portfolio Master';
+      document.getElementById('mc-xp').textContent = `${xp} XP`;
+      document.getElementById('mc-unlocked-count').textContent = `${count}/${total} explored`;
+      document.getElementById('mc-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('ft-sections').textContent = `${count}/${total}`;
+      document.getElementById('ft-badges').textContent = `${state.badges.size}/${BADGES.length}`;
+      document.getElementById('ft-level').textContent = `${lvl}`;
+      document.getElementById('ft-pct').textContent = `${pct}%`;
+      document.getElementById('badges-count').textContent = `${state.badges.size} / ${BADGES.length}`;
+
+      const qGrid = document.getElementById('quest-log-grid');
+      qGrid.innerHTML = QUESTS.map(q => {
+        const done = state.unlocked.has(q.id);
+        return `
+          <button type="button" data-jump="${q.id}" class="quest-btn flex items-center justify-between px-2 py-1.5 rounded-lg border text-left transition ${done ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-cyan-500/40 hover:text-slate-200'}">
+            <span class="truncate">${q.label}</span>
+            <span>${done ? '✓' : '○'}</span>
+          </button>
+        `;
+      }).join('');
+
+      qGrid.querySelectorAll('.quest-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-jump');
+          unlockSection(target);
+          const sec = document.getElementById(target);
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      const bRow = document.getElementById('badges-row');
+      bRow.innerHTML = BADGES.map(b => {
+        const earned = state.badges.has(b.id);
+        return `
+          <span title="${b.label}${earned ? ' (Unlocked)' : ' (Locked)'}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg border font-mono text-[10px] ${earned ? 'bg-violet-500/15 border-violet-400/40 text-violet-200' : 'bg-slate-900/60 border-slate-800 text-slate-600'}">
+            <i data-lucide="${b.icon}" class="w-3 h-3"></i>
+            ${b.label}
+          </span>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById('skills-grid');
+      const filtered = state.activeSkillCat === 'All'
+        ? SKILLS_DATA
+        : SKILLS_DATA.filter(g => g.category === state.activeSkillCat);
+
+      const tierStyle = {
+        Core: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+        Proficient: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35',
+        Exploring: 'bg-violet-500/15 text-violet-300 border-violet-500/35'
+      };
+
+      grid.innerHTML = filtered.map(group => `
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="${group.icon}" class="w-4 h-4 text-cyan-400"></i>
+              <h3 class="font-bold text-white">${group.category}</h3>
+            </div>
+            <span class="font-mono text-xs text-slate-500">${group.items.length} skills</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${group.items.map(item => `
+              <button
+                type="button"
+                data-skill-name="${item.name}"
+                data-skill-note="${item.note.replace(/"/g, '&quot;')}"
+                class="skill-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-cyan-400/60 text-xs text-slate-200 transition"
+              >
+                <span class="font-medium">${item.name}</span>
+                <span class="px-1.5 py-0.5 rounded border font-mono text-[10px] ${tierStyle[item.tier]}">${item.tier}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('.skill-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const name = pill.getAttribute('data-skill-name');
+          const note = pill.getAttribute('data-skill-note');
+          document.getElementById('skill-inspector-text').innerHTML = `<strong class="text-cyan-300">${name}:</strong> ${note}`;
+          unlockSection('skills', true);
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const q = state.projQuery.trim().toLowerCase();
+      const filtered = PROJECTS_DATA.filter(p => {
+        const catMatch = state.activeProjCat === 'All' || p.categories.includes(state.activeProjCat);
+        const textMatch = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.subtitle.toLowerCase().includes(q) ||
+          p.stack.some(s => s.toLowerCase().includes(q));
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 glass-card rounded-2xl p-8 text-center font-mono text-xs text-slate-400">No projects matched "${q}". Try searching "giftlink", "unfazed", "saathi", "lifepilot", or "tailwind".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article data-proj-id="${p.id}" class="proj-card cursor-pointer glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] text-slate-400">${p.year} · ${p.categories.join(' / ')}</span>
+              ${p.featured ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 font-mono text-[10px] text-emerald-300">★ featured</span>' : ''}
+            </div>
+            <h3 class="mt-2 text-xl font-bold text-white">${p.title}</h3>
+            <p class="mt-1 text-sm text-slate-400">${p.subtitle}</p>
+            <div class="mt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
+              ${p.stack.slice(0, 5).map(t => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-300">${t}</span>`).join('')}
+              ${p.stack.length > 5 ? `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-cyan-300">+${p.stack.length - 5}</span>` : ''}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 font-mono text-xs">
+            <span class="text-emerald-400">${p.metrics[0].value} <span class="text-slate-500">${p.metrics[0].label}</span></span>
+            <div class="flex items-center gap-3">
+              ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="proj-live-link px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25 inline-flex items-center gap-1 transition">live <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
+              <span class="text-cyan-300 inline-flex items-center gap-1">inspect <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.proj-live-link').forEach(link => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+      grid.querySelectorAll('.proj-card').forEach(card => {
+        card.addEventListener('click', () => openProjectModal(card.getAttribute('data-proj-id')));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openProjectModal(id) {
+      const p = PROJECTS_DATA.find(x => x.id === id);
+      if (!p) return;
+      unlockSection('projects', true);
+      unlockBadge('inspector', 'Code Inspector');
+
+      const modal = document.getElementById('project-modal');
+      const card = document.getElementById('project-modal-card');
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="font-mono text-xs text-cyan-400">${p.year} · ${p.categories.join(' / ')}</div>
+        <h3 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">${p.title}</h3>
+        <p class="mt-1 text-sm text-slate-400">${p.subtitle}</p>
+
+        <div class="mt-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="font-mono text-[11px] text-emerald-300 font-bold mb-1">✦ AI RECRUITER SUMMARY</div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.aiSummary}</p>
+        </div>
+
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          ${p.metrics.map(m => `
+            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-center">
+              <div class="font-mono text-sm sm:text-base font-bold text-cyan-300">${m.value}</div>
+              <div class="font-mono text-[10px] text-slate-400 mt-0.5">${m.label}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="mt-5">
+          <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-2">Highlights</div>
+          <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside">
+            ${p.highlights.map(h => `<li>${h}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-1.5 font-mono text-[11px]">
+          ${p.stack.map(t => `<span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-300">${t}</span>`).join('')}
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-3">
+          ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-mono text-xs font-bold hover:brightness-110 transition">Live Demo <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+          ${p.github ? `<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-slate-950 font-mono text-xs font-bold hover:bg-slate-200 transition">GitHub <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>` : ''}
+          ${p.credential ? `<a href="${p.credential}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-mono text-xs font-bold hover:bg-cyan-500/30 transition">Verify IBM Certificate <i data-lucide="award" class="w-3.5 h-3.5"></i></a>` : ''}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      card.scrollTop = 0;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    const termOut = document.getElementById('terminal-output');
+    function appendTerm(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      termOut.appendChild(div);
+      termOut.scrollTop = termOut.scrollHeight;
+    }
+
+    function runCommand(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      state.cmdHistory.unshift(raw.trim());
+      state.historyIdx = -1;
+      appendTerm(`<span class="text-emerald-400">&gt;</span> <span class="text-white">${raw.replace(/</g, '&lt;')}</span>`);
+
+      const jump = (id, label) => {
+        unlockSection(id);
+        appendTerm(`<span class="text-cyan-300">✓ Opening ${label}...</span>`);
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
+      if (cmd === 'help' || cmd === 'ls') {
+        appendTerm(`<div class="text-slate-300">Commands: <span class="text-cyan-300">decode about</span> · <span class="text-cyan-300">show skills</span> · <span class="text-cyan-300">open toolbox</span> · <span class="text-cyan-300">visit projects</span> · <span class="text-cyan-300">trace experience</span> · <span class="text-cyan-300">load education</span> · <span class="text-cyan-300">unlock achievements</span> · <span class="text-cyan-300">open resume</span> · <span class="text-cyan-300">enter ai</span> · <span class="text-cyan-300">contact me</span> · <span class="text-cyan-300">unlock all</span></div>`);
+      } else if (cmd.includes('about')) {
+        jump('about', '01 About');
+      } else if (cmd.includes('skill') || cmd.includes('stack')) {
+        jump('skills', '02 Skill Matrix');
+      } else if (cmd.includes('tool')) {
+        jump('toolbox', '03 Toolbox');
+      } else if (cmd.includes('project') || cmd.includes('build') || cmd.includes('giftlink') || cmd.includes('unfazed') || cmd.includes('saathi') || cmd.includes('lifepilot')) {
+        jump('projects', '04 Build Log');
+        if (cmd.includes('giftlink')) openProjectModal('giftlink');
+        if (cmd.includes('unfazed')) openProjectModal('unfazed');
+        if (cmd.includes('saathi')) openProjectModal('saathi');
+        if (cmd.includes('lifepilot')) openProjectModal('lifepilot');
+      } else if (cmd.includes('exp') || cmd.includes('intern') || cmd.includes('campus')) {
+        jump('experience', '05 Experience & Campus');
+      } else if (cmd.includes('edu') || cmd.includes('cert') || cmd.includes('iit')) {
+        jump('education', '06 Education & Credentials');
+      } else if (cmd.includes('achiev') || cmd.includes('award')) {
+        jump('achievements', '07 Achievements');
+      } else if (cmd.includes('resume') || cmd.includes('cv')) {
+        jump('resume', '08 Resume Artifact');
+      } else if (cmd.includes('ai') || cmd.includes('guide')) {
+        jump('ai', '09 AI Playground');
+      } else if (cmd.includes('contact') || (cmd.includes('hire') && !cmd.includes('sudo'))) {
+        unlockSection('ai');
+        appendTerm(`<span class="text-emerald-300">✓ Jumping to Boss Level: Make Contact...</span>`);
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (cmd === 'unlock all') {
+        QUESTS.forEach(q => unlockSection(q.id, true));
+        showToast('All 9 sections unlocked!', 'emerald');
+        appendTerm(`<span class="text-emerald-400">✓ All 9 quests unlocked (100% completion).</span>`);
+      } else if (cmd === 'clear') {
+        termOut.innerHTML = `<div class="text-slate-500">Terminal cleared. Type <span class="text-cyan-300">help</span> for commands.</div>`;
+      } else if (cmd === 'whoami') {
+        unlockBadge('secret-hunter', 'Secret Hunter');
+        appendTerm(`<span class="text-violet-300">jai_surya_murari_damerla — IIT Jodhpur (Engineering Physics) · Full-Stack JS · Python/AI · Creative Designer</span>`);
+      } else if (cmd === 'sudo hire') {
+        unlockBadge('secret-hunter', 'Secret Hunter');
+        appendTerm(`<span class="text-emerald-300">Access granted! Routing straight to Make Contact...</span>`);
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (cmd === 'matrix') {
+        unlockBadge('secret-hunter', 'Secret Hunter');
+        toggleMatrix();
+        appendTerm(`<span class="text-emerald-400">${state.matrixOn ? 'Matrix rain enabled. Type matrix again to turn off.' : 'Matrix rain disabled.'}</span>`);
+      } else {
+        appendTerm(`<span class="text-rose-400">Command not recognized: "${raw.replace(/</g, '&lt;')}".</span> <span class="text-slate-400">Try <span class="text-cyan-300">help</span> or <span class="text-cyan-300">visit projects</span>.</span>`);
+      }
+    }
+
+    function handleAIQuery(q) {
+      const log = document.getElementById('ai-chat-log');
+      unlockSection('ai', true);
+      unlockBadge('ai-whisperer', 'AI Whisperer');
+
+      const userDiv = document.createElement('div');
+      userDiv.className = 'p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-100 ml-8 text-xs sm:text-sm';
+      userDiv.textContent = q;
+      log.appendChild(userDiv);
+
+      const lower = q.toLowerCase();
+      let reply = '';
+      if (lower.includes('unfazed') || lower.includes('saathi') || lower.includes('lifepilot')) {
+        reply = `<strong>Unfazed</strong> (<a href="https://unfazed-pi-ten.vercel.app" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2">unfazed-pi-ten.vercel.app ↗</a>) is a responsive full-stack web app built with Tailwind CSS &amp; JS. <strong>Saathi</strong> (<a href="https://jaisuryamuraridamerla-ai.github.io/saathi/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2">live demo ↗</a>) is a collaborative web app from IITJ's BootUp Hackathon, and <strong>LifePilot</strong> (<a href="https://lifepilot-teal.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2">lifepilot-teal.vercel.app ↗</a>) is a personal productivity web app for organizing daily goals and routines. Click any card in Build Log to inspect!`;
+      } else if (lower.includes('full-stack') || lower.includes('project') || lower.includes('best') || lower.includes('giftlink')) {
+        reply = `<strong>Top pick: GiftLink.</strong> A community gift-sharing web app built with React.js, Node.js, Express.js, MongoDB, sentiment analysis (natural), GitHub Actions CI/CD, and deployed on Kubernetes &amp; IBM Cloud Code Engine.`;
+      } else if (lower.includes('skill') || lower.includes('stack') || lower.includes('tech') || lower.includes('tool')) {
+        reply = `<strong>Core Stack:</strong> React.js, Node.js, Express.js, MongoDB, JavaScript, Tailwind CSS, HTML5/CSS3. <strong>Cloud &amp; AI:</strong> Kubernetes, IBM Cloud Code Engine, GitHub Actions, Python, Machine Learning &amp; GenAI. <strong>Creative:</strong> Adobe Photoshop &amp; Video Editing.`;
+      } else if (lower.includes('cert') || lower.includes('iit') || lower.includes('role') || lower.includes('club') || lower.includes('achiev')) {
+        reply = `<strong>Credentials:</strong> IBM Full Stack JavaScript Capstone, UNLOX × Outpro India Web Dev Internship, and Unlox Edge Web Dev Course. <strong>At IIT Jodhpur:</strong> B.S. Engineering Physics + active in Prometeo, E-Cell, Designerds, Frame-X, RAW, and Varchas.`;
+      } else if (lower.includes('contact') || lower.includes('hire') || lower.includes('reach')) {
+        reply = `Jump to the <strong>Make Contact</strong> section below to send a message, or connect via GitHub (<code>@jaisuryamuraridamerla-ai</code>). Jai Surya Murari is open to SDE, Full-Stack, and AI/ML internships.`;
+      } else {
+        reply = `Jai Surya Murari is an IIT Jodhpur undergrad building full-stack web apps (<strong>GiftLink, Unfazed, Saathi</strong>) with MERN, Tailwind, Kubernetes/CI-CD, Python/GenAI, and Creative Design. Ask about any project, skill, or certification!`;
+      }
+
+      const botDiv = document.createElement('div');
+      botDiv.className = 'p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-200 mr-4 text-xs sm:text-sm leading-relaxed';
+      botDiv.innerHTML = `<div class="font-mono text-[10px] text-cyan-400 mb-1">GUIDE</div>${reply}`;
+      log.appendChild(botDiv);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    let matrixInterval = null;
+    function toggleMatrix() {
+      const canvas = document.getElementById('matrix-canvas');
+      state.matrixOn = !state.matrixOn;
+      if (!state.matrixOn) {
+        canvas.classList.add('hidden');
+        if (matrixInterval) clearInterval(matrixInterval);
+        matrixInterval = null;
+        return;
+      }
+      canvas.classList.remove('hidden');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const cols = Math.floor(canvas.width / 16);
+      const drops = Array(cols).fill(1);
+      const chars = '01JAISURYAMURARI<>/{}';
+      if (matrixInterval) clearInterval(matrixInterval);
+      matrixInterval = setInterval(() => {
+        ctx.fillStyle = 'rgba(7, 10, 15, 0.08)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#22d3ee';
+        ctx.font = '14px JetBrains Mono, monospace';
+        drops.forEach((y, i) => {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * 16, y * 16);
+          if (y * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
+        });
+      }, 55);
+    }
+
+    let roleIdx = 0, charIdx = ROLES[0].length, deleting = true;
+    function tickTyping() {
+      const el = document.getElementById('typing-role');
+      const current = ROLES[roleIdx];
+      if (deleting) {
+        charIdx--;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % ROLES.length;
+          setTimeout(tickTyping, 280);
+          return;
+        }
+        setTimeout(tickTyping, 38);
+      } else {
+        charIdx++;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(tickTyping, 1700);
+          return;
+        }
+        setTimeout(tickTyping, 62);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHUD();
+      renderSkills();
+      renderProjects();
+      setTimeout(tickTyping, 1500);
+      if (window.lucide) lucide.createIcons();
+
+      const mBtn = document.getElementById('mobile-menu-btn');
+      const mMenu = document.getElementById('mobile-menu');
+      mBtn.addEventListener('click', () => mMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(a => {
+        a.addEventListener('click', () => mMenu.classList.add('hidden'));
+      });
+
+      document.querySelectorAll('.nav-link').forEach(a => {
+        a.addEventListener('click', () => unlockSection(a.getAttribute('data-nav'), true));
+      });
+
+      document.getElementById('hud-btn').addEventListener('click', () => {
+        document.getElementById('terminal-section').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('run-portfolio-btn').addEventListener('click', () => {
+        document.getElementById('terminal-section').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('terminal-input').focus();
+      });
+
+      document.getElementById('unlock-all-btn').addEventListener('click', () => runCommand('unlock all'));
+
+      document.querySelectorAll('.cmd-chip').forEach(chip => {
+        chip.addEventListener('click', () => runCommand(chip.getAttribute('data-cmd')));
+      });
+
+      const termForm = document.getElementById('terminal-form');
+      const termInput = document.getElementById('terminal-input');
+      termForm.addEventListener('submit', e => {
+        e.preventDefault();
+        runCommand(termInput.value);
+        termInput.value = '';
+      });
+      termInput.addEventListener('keydown', e => {
+        if (e.key === 'ArrowUp' && state.cmdHistory.length) {
+          e.preventDefault();
+          state.historyIdx = Math.min(state.cmdHistory.length - 1, state.historyIdx + 1);
+          termInput.value = state.cmdHistory[state.historyIdx];
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          state.historyIdx = Math.max(-1, state.historyIdx - 1);
+          termInput.value = state.historyIdx === -1 ? '' : state.cmdHistory[state.historyIdx];
+        }
+      });
+
+      document.querySelectorAll('.skill-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeSkillCat = tab.getAttribute('data-skill-cat');
+          document.querySelectorAll('.skill-tab').forEach(t => {
+            t.className = 'skill-tab px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-white';
+          });
+          tab.className = 'skill-tab px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200';
+          renderSkills();
+        });
+      });
+
+      document.getElementById('project-search').addEventListener('input', e => {
+        state.projQuery = e.target.value;
+        renderProjects();
+      });
+      document.querySelectorAll('.proj-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.activeProjCat = tab.getAttribute('data-proj-cat');
+          document.querySelectorAll('.proj-tab').forEach(t => {
+            t.className = 'proj-tab px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white';
+          });
+          tab.className = 'proj-tab px-3.5 py-2 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-200';
+          renderProjects();
+        });
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', e => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      document.getElementById('print-resume-btn').addEventListener('click', () => {
+        unlockSection('resume', true);
+        window.print();
+      });
+
+      document.getElementById('ai-chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('ai-chat-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        handleAIQuery(val);
+        inp.value = '';
+      });
+      document.querySelectorAll('.ai-prompt-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleAIQuery(chip.getAttribute('data-ai-q')));
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        unlockBadge('boss-slayer', 'Boss Slayer');
+        showToast(`Message received, ${name}! (Demo preview — connect Web3Forms on deploy)`, 'emerald');
+        e.target.reset();
+      });
+
+      document.getElementById('copy-handle-btn').addEventListener('click', () => {
+        const url = 'https://github.com/jaisuryamuraridamerla-ai';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('GitHub URL copied!', 'cyan')).catch(() => fallbackCopy(url));
+        } else {
+          fallbackCopy(url);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('GitHub URL copied!', 'cyan'); } catch (_) {}
+        ta.remove();
+      }
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const secId = entry.target.getAttribute('data-section');
+              if (secId) unlockSection(secId, true);
+            }
+          });
+        }, { threshold: 0.25 });
+        document.querySelectorAll('section[data-section]').forEach(s => obs.observe(s));
+      }
+    });
+  </script>
+</body>
+</html>
